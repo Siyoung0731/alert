@@ -40,15 +40,26 @@ def show_rates():
     """통화마다 환율을 받아 와서 한 줄씩 출력해요."""
     print("오늘의 환율 (원화 기준)")
     print("-" * 35)
+    show_rate_lines()
+    print("-" * 35)
+    print("출처: Frankfurter (https://frankfurter.dev)")
+
+
+def show_rate_lines(found=None):
+    """제목 없이 환율 줄만 출력해요. (main.py에서도 써요)
+
+    found에 딕셔너리를 넣으면, 받아 온 환율을 거기에도 적어 둬요.
+    예: found["USD"] = 1400.5
+    """
     for code, name, unit in CURRENCIES:
         data = get_rate(code)
+        if found is not None:
+            found[code] = data["rate"]
         # 1엔 환율에 100을 곱하면 100엔 환율이 돼요
         won = data["rate"] * unit
         date = format_date(data["date"])
         # :,.2f 는 천 단위 쉼표를 넣고 소수점 둘째 자리까지 보여 줘요
         print(f"{unit} {code} ({name}) = {won:,.2f}원  [{date} 기준]")
-    print("-" * 35)
-    print("출처: Frankfurter (https://frankfurter.dev)")
 
 
 def main():

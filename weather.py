@@ -37,14 +37,19 @@ def get_weather(api_key):
 
 
 def show_weather(data):
-    """날씨 설명, 기온, 체감 온도, 습도를 출력해요."""
+    """제목과 함께 날씨를 출력해요."""
+    print("서울의 현재 날씨")
+    print("-" * 25)
+    show_weather_lines(data)
+
+
+def show_weather_lines(data):
+    """날씨 설명, 기온, 체감 온도, 습도를 출력해요. (main.py에서도 써요)"""
     description = data["weather"][0]["description"]
     temp = data["main"]["temp"]
     feels_like = data["main"]["feels_like"]
     humidity = data["main"]["humidity"]
 
-    print("서울의 현재 날씨")
-    print("-" * 25)
     print(f"날씨: {description}")
     print(f"기온: {temp}°C")
     print(f"체감 온도: {feels_like}°C")
@@ -67,7 +72,14 @@ def main():
             print("API 키가 올바르지 않아요.")
             print("키를 다시 확인하거나, 새 키라면 활성화될 때까지 기다려 주세요.")
         else:
-            print(f"날씨를 받아 오지 못했어요: {error}")
+            # 에러 글에는 API 키가 든 주소가 있어서, 상태 코드만 보여 줘요
+            print(
+                f"날씨를 받아 오지 못했어요. (상태 코드 {error.response.status_code})"
+            )
+        return
+    except requests.RequestException:
+        # 인터넷이 끊긴 경우예요. 에러 글에 키가 있을 수 있어서 출력하지 않아요
+        print("날씨를 받아 오지 못했어요. 인터넷 연결을 확인해 주세요.")
         return
 
     show_weather(data)
